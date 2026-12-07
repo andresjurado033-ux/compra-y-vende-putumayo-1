@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vende Putumayo</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div id="view-inicio" class="view active">
+  <header>
+    <h1>VENDE PUTUMAYO</h1>
+    <div class="loc"><span>📍 Putumayo, CO</span><span>🔔</span></div>
+    <input id="busqueda" oninput="buscar()" placeholder="🔍 ¿Qué buscas hoy?">
+  </header>
+
+  <div class="cats">
+    <button class="cat active" onclick="filtrarCat('Todo',this)">☰ Todo</button>
+    <button class="cat" onclick="filtrarCat('Motos',this)">🏍️ Motos</button>
+    <button class="cat" onclick="filtrarCat('Celulares',this)">📱 Celulares</button>
+    <button class="cat" onclick="filtrarCat('Ropa',this)">👕 Ropa</button>
+    <button class="cat" onclick="filtrarCat('Casas',this)">🏠 Casas</button>
+    <button class="cat" onclick="filtrarCat('Comida',this)">🍲 Comida</button>
+  </div>
+
+  <div class="box">
+    <h2>¿Cómo funciona?</h2>
+    <div class="pasos">
+      <div><div class="ico green">📷<span>1</span></div><p>Publica foto, precio y WhatsApp</p></div>
+      <div><div class="ico blue">🔍<span>2</span></div><p>La gente busca</p></div>
+      <div><div class="ico green">💬<span>3</span></div><p>Te escriben por WhatsApp</p></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="row"><h2>Destacados cerca de ti</h2><a>Ver todo ></a></div>
+    <div class="grid" id="lista"></div>
+  </div>
+  <div class="alerta">⚠️ <b>Compra seguro:</b><br>• No mandes plata por adelantado • Véanse en lugar público • Revisa papeles <span onclick="this.parentElement.style.display='none'">✕</span></div>
+</div>
+
+<div id="view-publicar" class="view">
+  <div class="top"><button onclick="ir('inicio')">←</button><h2>Publicar gratis</h2></div>
+  <div class="pub">
+    <label class="foto">📷<b>Sube fotos de lo que vendes</b><span>Agrega hasta 5 fotos</span><input type="file" id="fotoInput" accept="image/*" onchange="previewFoto(event)"><img id="preview" style="display:none"></label>
+    <label>¿Qué vendes?</label><input id="p-titulo" placeholder="Ej. Moto Yamaha 150, iPhone 13...">
+    <label>Precio</label><input id="p-precio" type="number" placeholder="$ 0">
+    <label>Categoría</label>
+    <div class="cats2">
+      <button class="cat2 sel" onclick="selCat(this,'Motos')">🏍️ Motos</button><button class="cat2" onclick="selCat(this,'Celulares')">📱 Celulares</button><button class="cat2" onclick="selCat(this,'Ropa')">👕 Ropa</button><button class="cat2" onclick="selCat(this,'Casas')">🏠 Casas</button><button class="cat2" onclick="selCat(this,'Comida')">🍲 Comida</button><button class="cat2" onclick="selCat(this,'Otros')">••• Otros</button>
+    </div>
+    <label>Ciudad</label><select id="p-ciudad"><option>Puerto Asís</option><option>Mocoa</option><option>Orito</option><option>Puerto Caicedo</option><option>Valle del Guamuez</option></select>
+    <label>Tu WhatsApp (solo números, con 57)</label><input id="p-wa" placeholder="Ej. 573001234567">
+    <label>Descripción</label><textarea id="p-desc" placeholder="Describe tu producto: estado, año, detalles..."></textarea>
+    <button class="btn-big" onclick="publicar()">Publicar ahora</button>
+  </div>
+</div>
+
+<div id="view-detalle" class="view">
+  <div class="top"><button onclick="ir('inicio')">←</button><span>♡ ⤴️</span></div>
+  <img id="d-img" src="">
+  <div class="det">
+    <h2 id="d-titulo"></h2>
+    <div class="precio" id="d-precio"></div>
+    <p>Precio negociable</p>
+    <div class="vend"><img src="https://i.pravatar.cc/100?img=12"><div><b id="d-vend">Vendedor: Carlos M.</b><br>⭐ 4.8 • 23 ventas</div><span>💬</span></div>
+    <h3>Descripción</h3><p id="d-desc"></p>
+    <div class="ubi" id="d-ubi"></div>
+    <div class="btns"><button class="wa" onclick="hablar()">💬 Hablar por WhatsApp</button><button class="call" onclick="hablar()">📞 Llamar</button></div>
+    <div class="alerta">⚠️ <b>Compra seguro:</b> Acuerden reunirse en lugar público y revisa los papeles <span onclick="this.parentElement.style.display='none'">✕</span></div>
+  </div>
+</div>
+
+<nav>
+  <button class="nav-active" onclick="ir('inicio',this)">🏠<span>Inicio</span></button>
+  <button onclick="ir('inicio',this)">🔍<span>Buscar</span></button>
+  <button onclick="ir('publicar',this)">➕<span>Publicar</span></button>
+  <button onclick="ir('inicio',this)">👤<span>Perfil</span></button>
+</nav>
+<script src="./script.js"></script>
+</body>
+</html>
